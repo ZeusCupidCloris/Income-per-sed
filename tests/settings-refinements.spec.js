@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 const { fullDisplay, settingsReady, discardSettings } = require('./helpers/display-state');
 const appPath = process.env.SETTINGS_RELEASE_CHANNEL === 'push' ? '/Income-per-sed-Push.html' : '/Income-per-sed-Develop.html';
 const calendarFixture = {
-  coverage: { start: '2026-01-01', end: '2027-12-31', label: 'Calendar status test', version: 'calendar-status-fixture', timeZone: 'Asia/Shanghai' },
+  coverage: { start: '2026-01-01', end: '2026-12-31', label: 'Calendar status test', version: 'calendar-status-fixture', timeZone: 'Asia/Shanghai' },
   holidays: ['2026-10-29'],
   specialWorkdays: ['2026-10-31'],
 };
@@ -287,7 +287,7 @@ for (const [variant, width, height] of [['Develop', 1200, 900], ['Push', 390, 67
     await openCalendarSettings(page);
     await expect(summary).toHaveText('6小时31分');
     await expect(badge).toHaveText('已导入');
-    await expect(dialog.locator('#calendarDataMeta')).toHaveText('2026—2027 年');
+    await expect(dialog.locator('#calendarDataMeta')).toHaveText('2026 年');
     await expect(status).toBeHidden();
     expect(errors).toEqual([]);
   });
@@ -323,15 +323,15 @@ for (const variant of ['Develop', 'Push']) {
           }));
       };
       await expect(badge).toHaveText('内置');
-      await expect(meta).toHaveText('2026 年');
+      await expect(meta).toHaveText('2026—2027 年');
       await expect(status).toHaveAttribute('aria-live', 'polite');
       await expect(status).toBeHidden();
       await capture('builtin');
 
       await uploadCalendar(page);
       await expect(badge).toHaveText('已导入');
-      await expect(meta).toHaveText('2026—2027 年');
-      await expect(meta).toHaveAttribute('aria-label', 'Calendar status test，2026-01-01 至 2027-12-31，1 个休息日，1 个调休工作日');
+      await expect(meta).toHaveText('2026 年');
+      await expect(meta).toHaveAttribute('aria-label', 'Calendar status test，2026-01-01 至 2026-12-31，1 个休息日，1 个调休工作日');
       await expect(status).toHaveText('已载入日历，保存后生效。');
       await capture('imported');
       await info.attach('calendar-status-layout', { body: JSON.stringify(layouts, null, 2), contentType: 'application/json' });
@@ -343,12 +343,12 @@ for (const variant of ['Develop', 'Push']) {
       await uploadCalendar(page, { ...calendarFixture, holidays: ['2028-01-01'] });
       await expect(status).toHaveText('导入失败：节假日日期 2028-01-01 超出覆盖区间。');
       await expect(badge).toHaveText('已导入');
-      await expect(meta).toHaveText('2026—2027 年');
+      await expect(meta).toHaveText('2026 年');
       expect(await calendarRaw(page)).toBe(before);
 
       await section.locator('#calendarResetButton').click();
       await expect(badge).toHaveText('内置');
-      await expect(meta).toHaveText('2026 年');
+      await expect(meta).toHaveText('2026—2027 年');
       await expect(status).toHaveText('当前已是内置日历。');
       expect(await calendarRaw(page)).toBe(before);
       await discardSettings(page);
@@ -388,7 +388,7 @@ for (const variant of ['Develop', 'Push']) {
       expect(await page.evaluate(() => window.calendarAtFailedWrite)).toBe(calendarFixture.coverage.version);
       expect(await calendarRaw(page)).toBeNull();
       await expect(badge).toHaveText('已导入');
-      await expect(meta).toHaveText('2026—2027 年');
+      await expect(meta).toHaveText('2026 年');
       await expect(status).toHaveText('已载入日历，保存后生效。');
     } finally {
       await page.evaluate(() => window.restoreCalendarTestWrite());
@@ -401,10 +401,11 @@ for (const variant of ['Develop', 'Push']) {
     await fullDisplay(page);
     await openCalendarSettings(page);
     await expect(badge).toHaveText('已导入');
-    await expect(meta).toHaveText('2026—2027 年');
+    await expect(meta).toHaveText('2026 年');
     await expect(status).toBeHidden();
     await page.locator('#calendarResetButton').click();
     await expect(badge).toHaveText('内置');
+    await expect(meta).toHaveText('2026—2027 年');
     await expect(status).toHaveText('已选择内置日历，保存后生效。');
     expect(await calendarRaw(page)).toBe(saved);
     await discardSettings(page);

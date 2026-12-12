@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "Income-per-sed-Push.html",
-  "sourceSha256": "f6991454298c6549548efdd1210496ea51e3358c61c0b08034c26999134020ea",
+  "sourceSha256": "db1b03e11c90e5614bf582dc9f7326ac3b096650840cf011a6c5bc3486b1d32a",
   "fixedTime": "2026-09-04T02:30:00.000Z",
   "previews": [
     {
@@ -10,7 +10,7 @@
       "width": 1440,
       "height": 1000,
       "colorScheme": "light",
-      "sha256": "471bbc743a54e96d54cf982f5d757574fcc5eb0d118418cfec3714bcd6720fa5"
+      "sha256": "15c22a979e804e9a43c845760fa0e3e23cba2f6e6c24ba09b47c6db43ccb8477"
     },
     {
       "file": "preview-mobile.png",
@@ -18,7 +18,7 @@
       "width": 390,
       "height": 844,
       "colorScheme": "light",
-      "sha256": "8469d42260b292b0ba5fc2c35b1c8a09daec3286bbb9d6c533b2a15d9d1d73d1"
+      "sha256": "78d00e465ddce036284c7f49fb44d05ec448958cc3e70f802384ea3f36fe8a75"
     },
     {
       "file": "preview-dark.png",
@@ -26,7 +26,7 @@
       "width": 1440,
       "height": 1000,
       "colorScheme": "dark",
-      "sha256": "4e55e27c639ebf930aadb6899250b1bd728b724673f8c310dd02f35c0522df14"
+      "sha256": "9a1bb8224c68095fbb409d667b8bb74b961c1b435654e976f94cc3f9e7d52b6f"
     }
   ]
 }

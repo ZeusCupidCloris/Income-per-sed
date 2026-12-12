@@ -20,7 +20,7 @@ function widget() {
   }
   const context = vm.createContext({ Color, DateFormatter, Intl, Date, console });
   vm.runInContext(source.replace(/await main\(\)\s*$/, '') +
-    '\nglobalThis.api = { calculateDashboard, defaults: DEFAULTS, holidays: [...HOLIDAYS], workdays: [...SPECIAL_WORKDAYS], formatCurrency, formatCompactCurrency };', context);
+    '\nglobalThis.api = { calculateDashboard, defaults: DEFAULTS, coverage: APP.calendarCoverage, holidays: [...HOLIDAYS], workdays: [...SPECIAL_WORKDAYS], formatCurrency, formatCompactCurrency };', context);
   return context.api;
 }
 
@@ -51,6 +51,9 @@ test.beforeEach(async ({ page }) => {
 test('builtin calendars agree for every holiday and adjusted workday', async ({ page }) => {
   const api = widget();
   const calendar = await page.evaluate(() => window.parity.calendar());
+  expect(calendar.coverage).toMatchObject({ ...api.coverage });
+  expect(api.coverage.start).toBe('2026-01-01');
+  expect(api.coverage.end).toBe('2027-12-31');
   for (const [left, right] of [[api.holidays, calendar.holidays], [api.workdays, calendar.specialWorkdays]]) {
     expect([...left].sort()).toEqual([...right].sort());
     expect(new Set(left).size).toBe(left.length);
@@ -60,13 +63,41 @@ test('builtin calendars agree for every holiday and adjusted workday', async ({ 
     }
   }
   expect(api.holidays.filter(date => api.workdays.includes(date))).toEqual([]);
+  // Check against the notice, not just two copies of the same built-in data.
+  const ranges = [[1, 1, 3], [2, 5, 13], [4, 3, 5], [5, 1, 5], [6, 9, 9], [9, 15, 15], [10, 1, 7]];
+  const holidays = ranges.flatMap(([month, first, last]) =>
+    Array.from({ length: last - first + 1 }, (_, i) => new Date(Date.UTC(2027, month - 1, first + i)).toISOString().slice(0, 10)));
+  expect(calendar.holidays.filter(date => date.startsWith('2027-'))).toEqual(holidays);
+  expect(calendar.specialWorkdays.filter(date => date.startsWith('2027-'))).toEqual([
+    '2027-01-31', '2027-02-14', '2027-05-08', '2027-09-26', '2027-10-09'
+  ]);
+});
+
+test('2027 workday counts and rest days match the annual schedule', async ({ page }) => {
+  const api = widget();
+  const counts = [21, 15, 23, 21, 19, 21, 22, 22, 22, 17, 22, 23];
+  for (const [i, days] of counts.entries()) {
+    const iso = new Date(Date.UTC(2027, i, 1, 2)).toISOString();
+    const result = await page.evaluate(({ settings, iso }) => window.parity.calculate(settings, iso), { settings: api.defaults, iso });
+    expect(result.workdays, iso).toBe(days);
+    expect(api.calculateDashboard(api.defaults, new Date(iso)).workdays, iso).toBe(days);
+  }
+  for (const [key, working] of [['2026-10-10', true], ['2026-12-31', true], ['2027-01-01', false],
+    ['2027-01-30', false], ['2027-01-31', true], ['2027-02-05', false], ['2027-02-14', true], ['2027-12-31', true]]) {
+    const iso = key + 'T17:30:00+08:00';
+    const result = await page.evaluate(({ settings, iso }) => window.parity.calculate(settings, iso), { settings: api.defaults, iso });
+    expect(result.elapsed, key).toBe(working ? 6.5 * 3600 : 0);
+    expect(api.calculateDashboard(api.defaults, new Date(iso)).elapsed, key).toBe(result.elapsed);
+  }
 });
 
 test('widget and page agree on income and elapsed work across all modes', async ({ page }) => {
   const api = widget();
   const dates = ['2026-09-07T08:59:59', '2026-09-07T09:00:00', '2026-09-07T10:30:00',
     '2026-09-07T11:30:00', '2026-09-07T13:29:59', '2026-09-07T13:30:00',
-    '2026-09-07T17:30:00', '2026-09-20T14:30:00', '2026-10-01T14:30:00', '2026-09-30T17:30:00'];
+    '2026-09-07T17:30:00', '2026-09-20T14:30:00', '2026-10-01T14:30:00', '2026-09-30T17:30:00',
+    '2026-12-31T23:59:59', '2027-01-01T00:00:00', '2027-01-31T17:30:00', '2027-02-05T10:00:00',
+    '2027-02-14T14:30:00', '2027-02-28T17:30:00', '2027-10-09T10:00:00', '2027-12-31T17:30:00'];
   for (const incomeMode of ['fixed-monthly', 'annual-average', 'fixed-daily']) {
     const settings = { ...api.defaults, incomeMode };
     for (const date of dates) {

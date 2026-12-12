@@ -159,10 +159,10 @@ for (const channel of ['Develop', 'Push']) {
   test(`${channel}: month calendar warning opens settings and restores focus to its own action`, async ({ page }) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.clock.setFixedTime(new Date('2027-07-05T10:30:00+08:00'));
+    await page.clock.setFixedTime(new Date('2028-07-05T10:30:00+08:00'));
     await page.goto(`/Income-per-sed-${channel}.html`);
     await fullDisplay(page);
-    await expect(page.locator('#calendarWarningText')).toHaveText('2027 年节假日数据尚未更新，暂按周一至周五估算。');
+    await expect(page.locator('#calendarWarningText')).toHaveText('2028 年节假日数据尚未更新，暂按周一至周五估算。');
     const amount = await page.locator('#monthIncome').textContent();
     await page.locator('#calendarWarningSettings').click();
     await settingsReady(page);
