@@ -4,6 +4,10 @@
 
 ## 当前交付
 
+**2.8.1**，交付 **20261212.1**。网页和小组件共同覆盖 2026、2027 年。见[使用说明](releases/v2.8.1.md)、[日历口径](calendar-maintenance.md)和[四文件验收记录](acceptance/fourfile-20261212.md)。仓库检查、合并、Pages 和其他渠道分别核对。
+
+### 2.8.0 已交付基线
+
 仓库四文件统一为 **2.8.0**，交付编号 **20261112.1**。见[版本说明](releases/v2.8.0.md)和[验收记录](acceptance/fourfile-20261112.md)。合并与自动发布状态见 [PR #77](https://github.com/ZeusCupidCloris/Income-per-sed/pull/77)及其检查；本批不创建 Release 或标签。
 
 ### 2.7.6 已交付基线

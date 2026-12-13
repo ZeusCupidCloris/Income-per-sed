@@ -1,5 +1,5 @@
 // Income-per-sed · Scriptable Widget
-// Product 2.8.0; widget 2.8.0; delivery 20261112.1.
+// Product 2.8.1; widget 2.8.1; delivery 20261212.1.
 // Header time is the income snapshot time, not a live clock.
 // Place this file and Income-per-sed-Push.html in iCloud Drive/Scriptable.
 //
@@ -9,7 +9,7 @@
 // - Improve accessory widgets, zero-progress rendering, preview flow and calendar-expiry warning.
 
 const APP = {
-  version: "2.8.0",
+  version: "2.8.1",
   timeZone: "Asia/Shanghai",
   settingsFile: "IncomeWidget-settings.json",
   htmlCandidates: [
@@ -17,8 +17,8 @@ const APP = {
   ],
   settingsSchema: 3,
   transactionSchema: 2,
-  deliveryRevision: "20261112.1",
-  sourceBuild: "widget-20261112.1",
+  deliveryRevision: "20261212.1",
+  sourceBuild: "widget-20261212.1",
   refreshMinutes: {
     working: 1,
     transition: 3,
@@ -26,8 +26,8 @@ const APP = {
   },
   calendarCoverage: {
     start: "2026-01-01",
-    end: "2026-12-31",
-    version: "cn-mainland-2026-v1"
+    end: "2027-12-31",
+    version: "cn-mainland-2026-2027-v1"
   },
   design: "intrinsic-readout-spacing"
 }
@@ -47,7 +47,8 @@ const DEFAULTS = {
 
 const SPECIAL_WORKDAYS = new Set([
   "2026-01-04", "2026-02-14", "2026-02-28",
-  "2026-05-09", "2026-09-20", "2026-10-10"
+  "2026-05-09", "2026-09-20", "2026-10-10",
+  "2027-01-31", "2027-02-14", "2027-05-08", "2027-09-26", "2027-10-09"
 ])
 
 const HOLIDAYS = new Set([
@@ -59,7 +60,15 @@ const HOLIDAYS = new Set([
   "2026-06-19", "2026-06-20", "2026-06-21",
   "2026-09-25", "2026-09-26", "2026-09-27",
   "2026-10-01", "2026-10-02", "2026-10-03", "2026-10-04",
-  "2026-10-05", "2026-10-06", "2026-10-07"
+  "2026-10-05", "2026-10-06", "2026-10-07",
+  "2027-01-01", "2027-01-02", "2027-01-03",
+  "2027-02-05", "2027-02-06", "2027-02-07", "2027-02-08",
+  "2027-02-09", "2027-02-10", "2027-02-11", "2027-02-12", "2027-02-13",
+  "2027-04-03", "2027-04-04", "2027-04-05",
+  "2027-05-01", "2027-05-02", "2027-05-03", "2027-05-04", "2027-05-05",
+  "2027-06-09", "2027-09-15",
+  "2027-10-01", "2027-10-02", "2027-10-03", "2027-10-04",
+  "2027-10-05", "2027-10-06", "2027-10-07"
 ])
 
 const C = {

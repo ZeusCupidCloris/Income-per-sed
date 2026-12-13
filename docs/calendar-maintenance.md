@@ -1,6 +1,6 @@
 # 年度内置日历替换
 
-每年手动更新网页与小组件的内置数据，继续使用现有单文件交付。本文是下一年度（2027 年）的操作清单，不包含推测的节假日日期，也不表示已经核实该年度公告或完成更新；当前交付仍使用 2026 年数据。不增加在线同步或日历备份功能。
+每年手动更新网页与小组件的内置数据，继续使用现有单文件交付。2.8.1 的内置日历覆盖 2026、2027 年，见[公告与逐月核对表](acceptance/fourfile-20261212.md)。下一次更新应等到 2028 年正式公告公布，不能直接沿用上一年的放假日期。
 
 ## 先确认正式来源
 
@@ -14,14 +14,14 @@
 
 ## 同步位置
 
-先编辑 [Develop](../Income-per-sed-Develop.html) 与 [小组件](../IncomeWidget.js)，Push 始终由 Develop 生成。
+先编辑 [页面源码](../src/page.html) 与 [小组件](../IncomeWidget.js)。先由源码生成 Develop，再由 Develop 生成 Push，不直接修改两份 HTML 产物。
 
 | 文件与位置 | 需要核对的内容 |
 | --- | --- |
-| Develop `APP_RELEASE.calendarVersion` | 使用目标年度数据版本，例如 `cn-mainland-2027-v1`；同年更正递增数据修订号 |
-| Develop `DEFAULT_CONFIG.calendarCoverage` | `start`、`end`、`label`、`version`、`timeZone`、`generatedAt` 和 `source`；录入日期与公告日期分别记录，时区沿用 `Asia/Shanghai` |
-| Develop `DEFAULT_CONFIG.holidays` / `specialWorkdays` | 正式日期表对应的两组完整列表，按日期排序 |
-| Develop `APP_RELEASE.calendarChecksum` | 用既有 `CalendarManifest` 算法重算内置指纹，并确认诊断中的 `valid` 为真 |
+| 页面 `APP_RELEASE.calendarVersion` | 使用覆盖年份的数据版本，例如 `cn-mainland-2026-2027-v1`；同年更正递增数据修订号 |
+| 页面 `DEFAULT_CONFIG.calendarCoverage` | `start`、`end`、`label`、`version`、`timeZone`、`generatedAt` 和 `source`；录入日期与公告日期分别记录，时区沿用 `Asia/Shanghai` |
+| 页面 `DEFAULT_CONFIG.holidays` / `specialWorkdays` | 正式日期表对应的两组完整列表，按日期排序 |
+| 页面 `APP_RELEASE.calendarChecksum` | 用既有 `CalendarManifest` 算法重算内置指纹，并确认诊断中的 `valid` 为真 |
 | Widget `APP.calendarCoverage` | 起止日期与版本同网页，`APP.timeZone` 保持一致 |
 | Widget `HOLIDAYS` / `SPECIAL_WORKDAYS` | 与网页的两组日期集合完全一致 |
 | Word 使用手册 | 适用年度、日历来源、年度替换步骤、覆盖范围外说明及受影响图片 |
@@ -46,8 +46,9 @@
 
 年度替换时逐项核对以下固定日期，而不是全局替换年份：
 
-- `tests/widget-parity.spec.js` 的计算示例包含写死的 2026 年日期，需要更新目标年度代表案例。
-- Develop 的 `runBoundaryRegressionChecks()` 包含“2026-01-01 已覆盖、2027-01-01 未覆盖”的断言，需与新的覆盖起止范围一致；相邻的节假日、调休工作日、普通工作日及跨午夜/年末状态案例，也需依据新年度正式日历核对。该检查由 `tests/input-device-motion.spec.js` 调用，属于完整 Edge 验收，不可只更新小组件对照测试。
+- `tests/widget-parity.spec.js` 保留旧年用例，为目标年份增加逐月工作日和假期、调休两端对照。
+- 页面源码的 `runBoundaryRegressionChecks()` 核对覆盖起止和范围外第一天（本次为 2026-01-01、2027-12-31 和 2028-01-01）。相邻的节假日、调休工作日、普通工作日及跨午夜/年末状态案例，也需依据新年度正式日历核对。该检查由 `tests/input-device-motion.spec.js` 调用，属于完整 Edge 验收，不可只更新小组件对照测试。
+- 在 `tests/readout-components-contract.spec.js` 中用未覆盖年份检查提示；在 `tests/settings-refinements.spec.js` 中确保导入样例与内置年份能区分，核对恢复内置和失败回滚后的来源。
 - 仅验证日期运算的月末、年末和闰日案例可以保留固定年份；涉及日历覆盖或工作状态的旧日期若继续保留，明确其验证的是旧覆盖范围或范围外行为，不把旧用例通过当作新年度正确的证明。
 
 先运行已有计算专项：
@@ -58,7 +59,7 @@ npm.cmd run check:focus -- --group data --browser edge
 
 `widget-parity.spec.js` 对照两端节假日与调休集合、检查日期有效性、网页覆盖范围内日期及两组冲突，并核对收入计算和金额格式。小组件以 `Set` 保存日期，原始重复项会被去重，因此仍需人工检查原始列表；两端覆盖元数据也需按上表分别核对。两端一致不等于与官方公告一致。
 
-年度日历改动影响共享计算。四文件内容准备完成后，按现有分流执行**完整验收**；本次仅维护这份清单时只检查文档。入口与写入范围统一见[脚本索引](../Attachment/scripts-index.md#三个主要入口)。
+年度日历改动影响共享计算。四文件内容准备完成后，按现有分流执行**完整验收**。入口与写入范围统一见[脚本索引](../Attachment/scripts-index.md#三个主要入口)。
 
 ## 四文件交付
 

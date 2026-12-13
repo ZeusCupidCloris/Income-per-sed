@@ -202,6 +202,7 @@
 | [docs/acceptance/fourfile-20261028.md](../docs/acceptance/fourfile-20261028.md) | 2.7.5 午休进度衔接与四文件补丁验收 | 维护与验收 |
 | [docs/acceptance/fourfile-20261101.md](../docs/acceptance/fourfile-20261101.md) | 2.7.6 本地留档、稳定性收尾与四文件交付状态 | 维护与验收 |
 | [docs/acceptance/fourfile-20261112.md](../docs/acceptance/fourfile-20261112.md) | 2.8.0 冻结验收、离线试用与候选四文件核对 | 维护与验收 |
+| [docs/acceptance/fourfile-20261212.md](../docs/acceptance/fourfile-20261212.md) | 2.8.1 双年度日历、离线迁移与四文件核对 | 维护与验收 |
 | [docs/acceptance/grid-idle-20260930.md](../docs/acceptance/grid-idle-20260930.md) | 09-30 背景空闲重绘修复证据 | 维护与历史 |
 | [docs/acceptance/grid-recovery-20260930.md](../docs/acceptance/grid-recovery-20260930.md) | 09-30 模拟后台绘制循环检查证据 | 维护与历史 |
 | [docs/acceptance/maintenance-20260915.md](../docs/acceptance/maintenance-20260915.md) | 09-15 仓库维护验收证据 | 维护与历史 |
@@ -230,6 +231,7 @@
 | [docs/releases/v2.7.5.md](../docs/releases/v2.7.5.md) | 2.7.5 午休进度衔接补丁说明 | 用户与维护 |
 | [docs/releases/v2.7.6.md](../docs/releases/v2.7.6.md) | 2.7.6 保存、北京时间、焦点与长数字排版收尾说明 | 用户与维护 |
 | [docs/releases/v2.8.0.md](../docs/releases/v2.8.0.md) | 2.8.0 组件化候选的使用方式与维护入口 | 用户与维护 |
+| [docs/releases/v2.8.1.md](../docs/releases/v2.8.1.md) | 2.8.1 双年度日历与原有设置的处理 | 用户与维护 |
 | [docs/releases/v2.5.4-rc.2.md](../docs/releases/v2.5.4-rc.2.md) | 2.5.4-rc.2 候选发布说明 | 维护与历史 |
 
 ## 维护脚本
